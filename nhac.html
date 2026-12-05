@@ -11,23 +11,17 @@
             background-color: #FFF0F5;
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-        }
-
+            padding: 20px;}
         .container {
             background-color: white;
             max-width: 600px;
             margin: 30px auto;
             padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 4px 12px #e8cbd8;
-        }
-
+            box-shadow: 0 4px 12px #e8cbd8;}
         h1, h2 {
             color: #D87093;
-            text-align: center;
-        }
-
+            text-align: center;}
         .song {
             background-color: #FFF0F5;
             padding: 15px;
@@ -36,94 +30,66 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-        }
-
+            gap: 10px;}
         .song button {
             background-color: #DB7093;
             color: white;
             border: none;
             padding: 10px 16px;
             border-radius: 20px;
-            cursor: pointer;
-        }
-
+            cursor: pointer; }
         .song button:hover {
-            background-color: #C45D80;
-        }
-
+            background-color: #C45D80; }
         #player {
             position: absolute;
             width: 1px;
             height: 1px;
             overflow: hidden;
             opacity: 0;
-            pointer-events: none;
-        }
-
+            pointer-events: none; }
         #status {
             text-align: center;
             color: #D87093;
-            margin-top: 20px;
-        }
-
+            margin-top: 20px; }
         .back {
             display: block;
             text-align: center;
             margin-top: 25px;
             color: #D87093;
-            text-decoration: none;
-        }
+            text-decoration: none; }
     </style>
 </head>
-
 <body>
-
 <div class="container">
-
     <h1>🎵 Góc âm nhạc của mình 🎵</h1>
 
     <p style="text-align:center;">
         Những bài hát mình yêu thích 💗
     </p>
-
     <h2>Danh sách bài hát</h2>
-
     <div class="song">
         <span>1. Xương rồng</span>
         <button onclick="playSong(0)">▶ Phát</button>
     </div>
-
     <div class="song">
         <span>2. id 072019</span>
         <button onclick="playSong(1)">▶ Phát</button>
     </div>
-
     <div class="song">
         <span>3. Biển đảo và em</span>
-        <button onclick="playSong(2)">▶ Phát</button>
-    </div>
-
+        <button onclick="playSong(2)">▶ Phát</button> </div>
     <div class="song">
         <span>4. Cry for me</span>
         <button onclick="playSong(3)">▶ Phát</button>
     </div>
-
     <div class="song">
         <span>5. Call of Silence</span>
-        <button onclick="playSong(4)">▶ Phát</button>
-    </div>
-
+        <button onclick="playSong(4)">▶ Phát</button> </div>
     <p id="status">Chưa phát bài hát nào 🎧</p>
-
     <div id="player"></div>
-
     <a class="back" href="index.html">
-        ← Quay về trang chủ
-    </a>
-
+        ← Quay về trang chủ </a>
 </div>
-
 <script>
     const songs = [
         { name: "Xương rồng", id: "4jjOH2FR6-E" },
@@ -135,7 +101,6 @@
 
     let player;
     let ready = false;
-
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
     document.body.appendChild(tag);
@@ -145,16 +110,10 @@
             height: "1",
             width: "1",
             playerVars: {
-                playsinline: 1
-            },
+                playsinline: 1  },
             events: {
                 onReady: function() {
-                    ready = true;
-                }
-            }
-        });
-    }
-
+                    ready = true; }}});}
     function playSong(index) {
         if (!ready) {
             document.getElementById("status").textContent =
